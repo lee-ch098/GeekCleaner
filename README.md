@@ -40,12 +40,17 @@ Windows 软件卸载、残留清理与磁盘空间分析工具。**Python 3 标�
 
 ### 方式 A：下载 Release（推荐）
 
-每个版本附 **两个独立 exe**，功能完全一致、仅界面语言不同：
+每个版本附 **两个独立 exe**，功能完全一致、仅界面语言不同。**直接点击文件名即可下载**（约 11 MB）：
 
-| 文件 | 语言 |
-|---|---|
-| `GeekCleaner-zh-CN.exe` | 简体中文 |
-| `GeekCleaner-en-US.exe` | English |
+| 下载链接 | 语言 | 大小 |
+|---|---|---|
+| [GeekCleaner-zh-CN.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-zh-CN.exe) | 简体中文 | 11.1 MB |
+| [GeekCleaner-en-US.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-en-US.exe) | English | 11.1 MB |
+
+链接始终指向**最新版 Release**。也可以打开 [Releases 页面](https://github.com/lee-ch098/GeekCleaner/releases) → 展开 **Assets** 手动下载。
+
+> **注意**：`*.sha256` 只有几十字节，是纯文本校验值，**不是程序**，请勿当成 exe 下载。
+> 若浏览器拦截 exe，点「保留」；仍不行就到 Assets 列表里点同名文件。
 
 下载后先核对对应的 `.sha256`，双击运行（自动请求管理员权限）。单文件、无需安装 Python。
 
@@ -148,7 +153,7 @@ powershell -ExecutionPolicy Bypass -File publish.ps1
 
 ## English Quick Start
 
-A Windows-only uninstaller, leftover cleaner and read-only disk space analyzer built with the Python standard library and tkinter (no runtime dependencies). Each Release ships two standalone builds: `GeekCleaner-zh-CN.exe` (Chinese UI) and `GeekCleaner-en-US.exe` (English UI) — identical logic, different display language. Verify the matching `.sha256` before running (requests administrator rights). To build both from source: `py -3 -m pip install -r requirements-build.txt` then `build.bat`. To run tests: `py -3 verify.py`, `py -3 i18n_probe.py` and `py -3 main.py --selftest`. All four "Space Analysis" pages are strictly read-only; uninstall and cleanup actions always require explicit selection plus confirmation, with registry backups and Recycle Bin recovery. See [SECURITY.md](SECURITY.md) before filing issues.
+A Windows-only uninstaller, leftover cleaner and read-only disk space analyzer built with the Python standard library and tkinter (no runtime dependencies). Each Release ships two standalone builds — [GeekCleaner-zh-CN.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-zh-CN.exe) (Chinese UI) and [GeekCleaner-en-US.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-en-US.exe) (English UI) — identical logic, different display language. Click the links or expand **Assets** on the [Releases page](https://github.com/lee-ch098/GeekCleaner/releases); the `*.sha256` files are tiny text checksums, **not** the programs. Verify the matching `.sha256` before running (requests administrator rights). To build both from source: `py -3 -m pip install -r requirements-build.txt` then `build.bat`. To run tests: `py -3 verify.py`, `py -3 i18n_probe.py` and `py -3 main.py --selftest`. All four "Space Analysis" pages are strictly read-only; uninstall and cleanup actions always require explicit selection plus confirmation, with registry backups and Recycle Bin recovery. See [SECURITY.md](SECURITY.md) before filing issues.
 
 ## License
 
