@@ -1,0 +1,2 @@
+# 仅构建期依赖；程序运行时只用 Python 标准库 + tkinter
+pyinstaller>=6.0,<7

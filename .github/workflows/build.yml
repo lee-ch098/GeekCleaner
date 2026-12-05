@@ -1,0 +1,109 @@
+name: Build Windows EXE (ZH + EN)
+
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependency
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Prepare Windows test paths
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:USERPROFILE\Desktop" | Out-Null
+
+      - name: Syntax check (ZH source)
+        run: python -m py_compile core.py disk.py space.py theme.py icons.py ui.py main.py i18n.py localize.py verify.py ui_smoke.py ui_shot.py make_icon.py
+
+      - name: Icon library
+        run: python icons.py
+
+      - name: i18n hook probe
+        run: python i18n_probe.py
+
+      - name: Safety regression (read-only, isolated temp dirs)
+        run: python verify.py
+
+      - name: Headless core selftest
+        run: python main.py --selftest
+
+      - name: GUI selftest (best effort on CI)
+        continue-on-error: true
+        run: python main.py --ui-smoke
+
+      - name: Generate EN source tree
+        run: python localize.py
+
+      - name: Check EN source compiles and passes regression
+        working-directory: _build_en
+        run: |
+          python -m py_compile *.py
+          python verify.py
+
+      - name: Build ZH-CN EXE
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --uac-admin --name GeekCleaner-zh-CN --icon GeekCleaner.ico --distpath dist --workpath build --specpath . main.py
+
+      - name: Build EN-US EXE
+        working-directory: _build_en
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --uac-admin --name GeekCleaner-en-US --icon GeekCleaner.ico --distpath ../dist --workpath ../build_en --specpath . main.py
+
+      - name: Verify packaged EXEs (best effort on CI)
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: pwsh
+        run: |
+          & .\dist\GeekCleaner-zh-CN.exe --selftest
+          & .\dist\GeekCleaner-en-US.exe --selftest
+          Get-Content "GeekCleaner自检.txt" -ErrorAction SilentlyContinue
+          Get-Content "GeekCleaner_SelfTest_EN.txt" -ErrorAction SilentlyContinue
+
+      - name: Generate SHA256 for both builds
+        shell: pwsh
+        run: |
+          foreach ($n in @("GeekCleaner-zh-CN", "GeekCleaner-en-US")) {
+            $h = (Get-FileHash "dist/$n.exe" -Algorithm SHA256).Hash
+            "$h  $n.exe" | Out-File -Encoding ascii "dist/$n.exe.sha256"
+            Write-Host "$n : $h"
+          }
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeekCleaner-windows-zh-en
+          path: |
+            dist/GeekCleaner-zh-CN.exe
+            dist/GeekCleaner-zh-CN.exe.sha256
+            dist/GeekCleaner-en-US.exe
+            dist/GeekCleaner-en-US.exe.sha256
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/GeekCleaner-zh-CN.exe
+            dist/GeekCleaner-zh-CN.exe.sha256
+            dist/GeekCleaner-en-US.exe
+            dist/GeekCleaner-en-US.exe.sha256

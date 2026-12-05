@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller 产物（Release 由 CI 从源码重新构建）
+build/
+dist/
+build_en/
+_build_en/
+*.spec
+
+# 本地发布凭证与私有配置：绝不入库
+publish.config.json
+github_token.txt
+*.token
+.env
+
+# 本机真实截图 / 自检报告：含本机软件清单与用户路径，避免公开泄露
+ui_*.png
+icons_preview.png
+GeekCleaner自检.txt
+GeekCleaner界面自检.txt
+GeekCleaner错误.txt
+GeekCleaner_SelfTest_EN.txt
+GeekCleaner_UISelfTest_EN.txt
+GeekCleaner_Error_EN.txt
+GeekCleaner备份/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.log
