@@ -2,26 +2,35 @@
 
 Windows 软件卸载、残留清理与磁盘空间分析工具。**Python 3 标准库 + tkinter，运行期零第三方依赖**，可打包为单文件 exe。
 
-[English quick start](#english-quick-start) · [安全策略](SECURITY.md) · 许可证：[MIT](LICENSE)
+[English quick start](#english-quick-start) · [模块双语说明 / Module Reference](MODULES.md) · [安全策略 / Security](SECURITY.md) · 许可证 / License：[MIT](LICENSE)
 
-> ⚠️ **本工具会真实卸载软件、删除文件与注册表项。** 请逐项确认后执行。「空间分析」四个板块为只读，不含任何删除入口。
+> **本工具会真实卸载软件、删除文件与注册表项，请逐项确认后执行。**「空间分析」四个板块为只读，不含任何删除入口。
+> **This tool really uninstalls software and deletes files and registry keys — review every item first.** The four Space Analysis pages are read-only and expose no delete action.
 
 ---
 
-## 功能
+## 功能 / Features
 
-界面分两组共 8 个板块：
+界面分两组共 8 个板块，**每个板块的中英逐项说明见 [MODULES.md](MODULES.md)**。
+The UI has 8 pages in two groups; **[MODULES.md](MODULES.md) documents every page and source module in both languages**.
 
-| 板块 | 说明 |
+### 卸载与清理 / Uninstall & Cleanup　（可写 / Writable）
+
+| 板块 / Page | 说明 / Description |
 |---|---|
-| 已安装软件 | HKLM/HKCU × 32/64 位共 4 个注册表视图 + Store/UWP 应用；同名合并去重；**默认隐藏系统组件 / 驱动 / 系统运行库**；多选批量卸载，自动识别 MSI 静默、NSIS `/S`、InnoSetup `/VERYSILENT` |
-| 卸载残留 | 失效卸载项、残留安装目录、遗留注册表键；卸载历史持久化，重启后仍能定向扫描 |
-| 空间垃圾 | 临时文件、浏览器缓存、缩略图、崩溃转储、更新下载、回收站等多类垃圾，默认勾选可一键清理 |
-| 操作日志 | 扫描 / 卸载 / 清理全过程记录，按级别着色并带图标 |
-| 空间总览 | 所有分区容量与使用率、4 张空间 KPI、文件类别分布、占用最高的 Top 10 目录 |
-| 分区文件 | 按分区逐级下钻，**查看所有文件与文件夹**，面包屑导航、占比条、右键复制/定位 |
-| 大文件榜 | 全分区最大的 200 个文件，按大小 / 类别 / 阈值筛选 |
-| 文件类型 | 扩展名聚合（文件数、总大小、平均大小、空间占比），点击类别联动大文件榜 |
+| **已安装软件**<br>*Installed Software* | HKLM/HKCU × 32/64 位共 4 个注册表视图 + Store/UWP 应用；同名合并去重；**默认隐藏系统组件 / 驱动 / 系统运行库**；多选批量卸载，自动识别 MSI 静默、NSIS `/S`、InnoSetup `/VERYSILENT`。<br>*Reads 4 registry views (HKLM/HKCU × 32/64-bit) plus Store/UWP apps; merges duplicate names; hides system components, drivers and runtimes by default; batch uninstall with automatic MSI silent, NSIS `/S` and InnoSetup `/VERYSILENT` detection.* |
+| **卸载残留**<br>*Uninstall Leftovers* | 失效卸载项、残留安装目录、遗留注册表键；卸载历史持久化，重启后仍能定向扫描。<br>*Detects broken uninstall entries, leftover install folders and orphaned registry keys; persisted uninstall history keeps targeted scans working after a reboot.* |
+| **空间垃圾**<br>*Junk Files* | 临时文件、浏览器缓存、缩略图、崩溃转储、更新下载、回收站等多类垃圾，默认勾选可一键清理。<br>*Temp files, browser caches, thumbnails, crash dumps, update downloads, Recycle Bin and more; pre-selected for one-click cleanup.* |
+| **操作日志**<br>*Activity Log* | 扫描 / 卸载 / 清理全过程记录，按级别着色并带图标。<br>*Full record of scans, uninstalls and cleanups, colour-coded by severity with per-row icons.* |
+
+### 空间分析 / Space Analysis　（只读 / Read-only）
+
+| 板块 / Page | 说明 / Description |
+|---|---|
+| **空间总览**<br>*Space Overview* | 所有分区容量与使用率、4 张空间 KPI、文件类别分布、占用最高的 Top 10 目录。<br>*Capacity and usage for every partition, 4 space KPIs, a category breakdown and the top 10 largest directories.* |
+| **分区文件**<br>*Partition Files* | 按分区逐级下钻，**查看所有文件与文件夹**，面包屑导航、占比条、右键复制/定位。<br>*Drill down through a partition to see all files and folders, with breadcrumbs, size bars and right-click copy / reveal actions.* |
+| **大文件榜**<br>*Largest Files* | 全分区最大的 200 个文件，按大小 / 类别 / 阈值筛选。<br>*The 200 largest files on the partition, filterable by size, category and threshold.* |
+| **文件类型**<br>*File Types* | 扩展名聚合（文件数、总大小、平均大小、空间占比），点击类别联动大文件榜。<br>*Aggregates extensions by file count, total size, average size and share of space; clicking a category filters the Largest Files page.* |
 
 ## 安全机制
 
@@ -108,7 +117,10 @@ build.bat
 - **开发期**：`ui_shot.py` 截图需要 Pillow；其余测试脚本均为标准库。
 - UI 采用自绘组件（`theme.py`）：M3 蓝色 token、8pt 网格、圆角按钮 / 卡片 / 胶囊、斑马纹表格、行级专属图标。
 
-## 目录结构
+## 目录结构 / Project Layout
+
+文件索引如下；**每个源码模块的中英双语职责说明见 [MODULES.md](MODULES.md)**。
+A quick file index is below; **[MODULES.md](MODULES.md) carries the bilingual responsibility of every module**.
 
 ```
 core.py       软件扫描 / 残留检测 / 卸载 / 安全清理（业务内核）
@@ -153,7 +165,7 @@ powershell -ExecutionPolicy Bypass -File publish.ps1
 
 ## English Quick Start
 
-A Windows-only uninstaller, leftover cleaner and read-only disk space analyzer built with the Python standard library and tkinter (no runtime dependencies). Each Release ships two standalone builds — [GeekCleaner-zh-CN.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-zh-CN.exe) (Chinese UI) and [GeekCleaner-en-US.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-en-US.exe) (English UI) — identical logic, different display language. Click the links or expand **Assets** on the [Releases page](https://github.com/lee-ch098/GeekCleaner/releases); the `*.sha256` files are tiny text checksums, **not** the programs. Verify the matching `.sha256` before running (requests administrator rights). To build both from source: `py -3 -m pip install -r requirements-build.txt` then `build.bat`. To run tests: `py -3 verify.py`, `py -3 i18n_probe.py` and `py -3 main.py --selftest`. All four "Space Analysis" pages are strictly read-only; uninstall and cleanup actions always require explicit selection plus confirmation, with registry backups and Recycle Bin recovery. See [SECURITY.md](SECURITY.md) before filing issues.
+A Windows-only uninstaller, leftover cleaner and read-only disk space analyzer built with the Python standard library and tkinter (no runtime dependencies). Each Release ships two standalone builds — [GeekCleaner-zh-CN.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-zh-CN.exe) (Chinese UI) and [GeekCleaner-en-US.exe](https://github.com/lee-ch098/GeekCleaner/releases/latest/download/GeekCleaner-en-US.exe) (English UI) — identical logic, different display language. Click the links or expand **Assets** on the [Releases page](https://github.com/lee-ch098/GeekCleaner/releases); the `*.sha256` files are tiny text checksums, **not** the programs. Verify the matching `.sha256` before running (requests administrator rights). To build both from source: `py -3 -m pip install -r requirements-build.txt` then `build.bat`. To run tests: `py -3 verify.py`, `py -3 i18n_probe.py` and `py -3 main.py --selftest`. All four "Space Analysis" pages are strictly read-only; uninstall and cleanup actions always require explicit selection plus confirmation, with registry backups and Recycle Bin recovery. See [MODULES.md](MODULES.md) for a bilingual, per-module reference covering all 8 UI pages and every source file, and [SECURITY.md](SECURITY.md) before filing issues.
 
 ## License
 
